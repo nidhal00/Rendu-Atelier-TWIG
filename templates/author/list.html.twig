@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Auteurs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+            width: 80%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        table th {
+            background-color: #f2f2f2;
+        }
+        table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+        img {
+            border-radius: 5px;
+        }
+        .total {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        a {
+            text-decoration: none;
+            color: blue;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    {% if authors is defined and authors is not empty %}
+        <h2>Liste des auteurs ({{ authors|length }})</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Nb Livres</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for author in authors %}
+                    <tr>
+                        <td><img src="{{ asset(author.picture) }}" width="80" alt="Photo de {{ author.username }}"></td>
+                        <td>{{ author.username }}</td>
+                        <td>{{ author.email }}</td>
+                        <td>{{ author.nb_books }}</td>
+                        <td><a href="{{ path('author_details', {'id': author.id}) }}">Détails</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <p class="total">Total des livres : {{ totalBooks }}</p>
+    {% else %}
+        <p style="text-align:center;">Aucun auteur trouvé.</p>
+    {% endif %}
+</body>
+</html>
